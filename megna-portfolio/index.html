@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Megna Badal — Portfolio</title>
-<meta name="description" content="Megna Badal — software engineer building AI tools. Projects, education, experience, skills and achievements.">
+<meta name="description" content="Megna Badal — software engineer building AI tools. Projects, education, experience, skills, certifications and achievements.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Archivo:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
@@ -187,6 +187,12 @@ body.lock{overflow:hidden}
 <div class="more" id="more"></div>
 </div></section>
 <style>
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:18px}
+.cert{background:#fff;border:1px solid var(--line);padding:20px 22px;position:relative;box-shadow:3px 3px 0 #fff,4px 4px 0 var(--line),7px 7px 0 #fff,8px 8px 0 var(--line);transition:transform .3s}
+.cert:hover{transform:translateY(-4px) rotate(-.4deg)}
+.cert h3{font:italic 600 22px/1.2 var(--d);margin:6px 0 8px}
+.cert b{font:500 13px var(--m);color:var(--muted);letter-spacing:.03em}
+.cert.new::after{content:'NEW';position:absolute;top:14px;right:14px;font:500 11px var(--m);color:#fff;background:var(--acc);padding:3px 7px;transform:rotate(4deg)}
 .edu{display:grid;gap:18px}
 .ed{background:#fff;border:1px solid var(--line);padding:28px;display:grid;grid-template-columns:150px minmax(0,1fr) auto;gap:10px 32px;align-items:center;box-shadow:3px 3px 0 #fff,4px 4px 0 var(--line),7px 7px 0 #fff,8px 8px 0 var(--line)}
 .ed h3{font:italic 600 clamp(24px,2.6vw,32px)/1.15 var(--d)}
@@ -217,6 +223,8 @@ body.lock{overflow:hidden}
 <span class="k rv">PAGE 05 — ACHIEVEMENTS</span>
 <blockquote class="rv">“The best code is the one you can explain to a full room.”</blockquote>
 <div class="feats" id="feats"></div>
+<div class="head rv" style="margin:72px 0 28px"><div><span class="k">CERTIFICATIONS</span><h2>Signed &amp; stamped</h2></div></div>
+<div class="certs" id="certs"></div>
 </div></section>
 <section id="contact"><div class="wrap">
 <span class="k rv">PAGE 06 — LET'S CONNECT</span>
@@ -283,6 +291,8 @@ document.querySelectorAll('[data-i]').forEach(el => { el.addEventListener('click
 $('#dx').onclick = () => dlg.close(); dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
 const S = [['01','OVERT ORATOR','Overt Orator of the Year, 2023–24'],['TN','TIMES NOW CONCLAVE FINALIST','Shortlisted to the final selection round of student speakers for the Times Now conclave stage'],['UN','MUN & ELOCUTION','Model United Nations delegate and elocution speaker'],['b0','bi0s KOCHI','Member of bi0s Kochi']];
 $('#feats').innerHTML = S.map(s => `<div class="feat rv"><i>${s[0]}</i><h3>${s[1]}</h3><p>${s[2]}</p></div>`).join('');
+const CERTS = [['2026','Explore Machine Learning using Python','Infosys Springboard',1],['2026','Introduction to Artificial Intelligence','Infosys Springboard',1],['2026','Artificial Intelligence','MyCaptain'],['2026','IoT Workshop (Forgex, ESP32)','Amrita'],['2025','Web Development Bootcamp','Coursera'],['2025','Python Programming','MyCaptain'],['2025','Cybersecurity & AI-era Risk Management','bi0s, Kochi']];
+$('#certs').innerHTML = CERTS.map(c => `<div class="cert rv${c[3] ? ' new' : ''}"><span class="k">${c[0]}</span><h3>${c[1]}</h3><b>${c[2]}</b></div>`).join('');
 const KIT = [
  ['Languages', [['Python','Qevrith · Bonk (Windows) · F1 Telemetry · SentimentOS · Password Gen'],['Java','Bonk (Android)'],['TypeScript','EVM DApp — frontend & backend'],['JavaScript','MoodTunes · SentimentOS · Bonk render tools'],['Solidity','EVM DApp smart contracts'],['SQL','EVM DApp — PostgreSQL'],['HTML & CSS','MoodTunes · SentimentOS · this portfolio']]],
  ['Frontend', [['React','EVM DApp'],['Next.js','EVM DApp'],['Tailwind CSS','EVM DApp'],['Three.js','EVM DApp · Bonk character renders'],['HTML Canvas','This portfolio — every animation']]],
